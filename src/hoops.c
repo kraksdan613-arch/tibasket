@@ -31,7 +31,9 @@ int main(void) {
 
         gfx_SwapDraw();
 
-        uint8_t key = os_GetCSC();
+        // os_GetKey() blocks and waits safely for a keypress, preventing lockups
+        uint8_t key = os_GetKey();
+        
         if (key == sk_Clear) {
             running = false;
         } else if (key == sk_1) {
