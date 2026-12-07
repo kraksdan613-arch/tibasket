@@ -1,0 +1,22 @@
+name: Build TI-84 CE Game
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup CE Toolchain
+        uses: GavinSmith/setup-ti84-ce-toolchain@main
+
+      - name: Compile Project
+        run: make
+
+      - name: Upload Binary Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-binary
+          path: bin/
