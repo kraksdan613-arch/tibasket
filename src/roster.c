@@ -3,6 +3,51 @@
 #include <string.h>
 #include "roster.h"
 
+void run_team_select(char *team_name, int *team_rating) {
+    bool selecting = true;
+    int selection = 1;
+
+    while(selecting) {
+        gfx_FillScreen(0x1C);
+
+        gfx_SetTextFGColor(0xFF);
+        gfx_PrintStringXY("SELECT YOUR FRANCHISE", 65, 20);
+
+        gfx_PrintStringXY(selection == 1 ? "> 1. Los Angeles (Rating: 88)" : "  1. Los Angeles (Rating: 88)", 40, 80);
+        gfx_PrintStringXY(selection == 2 ? "> 2. Boston (Rating: 85)" : "  2. Boston (Rating: 85)", 40, 110);
+        gfx_PrintStringXY(selection == 3 ? "> 3. Chicago (Rating: 82)" : "  3. Chicago (Rating: 82)", 40, 140);
+
+        gfx_PrintStringXY("UP/DOWN: Navigate | ENTER: Confirm", 20, 220);
+
+        gfx_SwapDraw();
+
+        uint8_t key = 0;
+        while (!(key = os_GetCSC())) {
+            for(volatile int i = 0; i < 4000; i++);
+        }
+
+        if (key == sk_Up && selection > 1) {
+            selection--;
+        } else if (key == sk_Down && selection < 3) {
+            selection++;
+        } else if (key == sk_Enter || key == sk_2nd) {
+            if (selection == 1) {
+                strcpy(team_name, "Los Angeles");
+                *team_rating = 88;
+            } else if (selection == 2) {
+                strcpy(team_name, "Boston");
+                *team_rating = 85;
+            } else {
+                strcpy(team_name, "Chicago");
+                *team_rating = 82;
+            }
+            selecting = false;
+        } else if (key == sk_Clear) {
+            selecting = false;
+        }
+    }
+}
+
 void run_roster_menu(int *budget, char *star_player, int *rating) {
     bool in_roster = true;
     while(in_roster) {
@@ -26,7 +71,11 @@ void run_roster_menu(int *budget, char *star_player, int *rating) {
 
         gfx_SwapDraw();
 
-        uint8_t key = os_GetCSC();
+        uint8_t key = 0;
+        while (!(key = os_GetCSC())) {
+            for(volatile int i = 0; i < 4000; i++);
+        }
+
         if (key == sk_Clear) {
             in_roster = false;
         } else if (key == sk_1 && *budget >= 30) {
