@@ -9,40 +9,68 @@ int main(void) {
     gfx_SetDraw(gfx_buffer);
 
     int team_budget = 100;
+    char team_name[20] = "Unassigned";
     char star_player[16] = "Rookie Star";
     int player_rating = 80;
     int wins = 0;
     int losses = 0;
+    bool season_started = false;
 
     bool running = true;
     while(running) {
         gfx_FillScreen(0x1C);
 
         gfx_SetTextFGColor(0xFF);
-        gfx_PrintStringXY("GRIDIRON HOOPS - FRANCHISE", 45, 20);
-        gfx_PrintStringXY("1: Play Match", 60, 80);
-        gfx_PrintStringXY("2: Roster & Draft", 60, 110);
-        gfx_PrintStringXY("CLEAR: Quit Game", 60, 170);
+        gfx_PrintStringXY("GRIDIRON HOOPS - FRANCHISE", 45, 15);
 
-        gfx_PrintStringXY("Record: ", 60, 210);
-        gfx_PrintInt(wins, 2);
-        gfx_PrintStringXY("-", 90, 210);
-        gfx_PrintInt(losses, 2);
+        if (!season_started) {
+            // Gridiron Title Menu Flow
+            gfx_PrintStringXY("1: Start New Season", 60, 80);
+            gfx_PrintStringXY("2: Select Team", 60, 110);
+            gfx_PrintStringXY("CLEAR: Quit Game", 60, 170);
+        } else {
+            // Franchise Hub / Standings Screen
+            gfx_PrintStringXY("Team: ", 40, 50);
+            gfx_PrintStringXY(team_name, 100, 50);
+
+            gfx_PrintStringXY("Season Standings: ", 40, 80);
+            gfx_PrintInt(wins, 2);
+            gfx_PrintStringXY(" - ", 75, 80);
+            gfx_PrintInt(losses, 2);
+
+            gfx_PrintStringXY("1: Play Next Match", 40, 120);
+            gfx_PrintStringXY("2: Roster & Front Office", 40, 150);
+            gfx_PrintStringXY("CLEAR: Main Menu", 40, 190);
+        }
 
         gfx_SwapDraw();
 
-        // Wait for a keypress safely using a built-in loop delay
         uint8_t key = 0;
         while (!(key = os_GetCSC())) {
-            for(volatile int i = 0; i < 4000; i++); // Simple built-in pause
+            for(volatile int i = 0; i < 4000; i++);
         }
         
         if (key == sk_Clear) {
-            running = false;
-        } else if (key == sk_1) {
-            run_basketball_game(player_rating, &wins, &losses, &team_budget);
-        } else if (key == sk_2) {
-            run_roster_menu(&team_budget, star_player, &player_rating);
+            if (season_started) {
+                season_started = false; // Return to title screen
+            } else {
+                running = false; // Quit entirely
+            }
+        } else if (!season_started) {
+            if (key == sk_1) {
+                if (strcmp(team_name, "Unassigned") == 0) {
+                    strcpy(team_name, "Los Angeles"); // Default fallback
+                }
+                season_started = true;
+            } else if (key == sk_2) {
+                run_team_select(team_name, &player_rating);
+            }
+        } else {
+            if (key == sk_1) {
+                run_basketball_game(player_rating, &wins, &losses, &team_budget);
+            } else if (key == sk_2) {
+                run_roster_menu(&team_budget, star_player, &player_rating);
+            }
         }
     }
 
