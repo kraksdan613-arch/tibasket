@@ -3,16 +3,18 @@
 #include <stdbool.h>
 
 int main(void) {
-    // Start graphics engine
     gfx_Begin();
     gfx_SetDraw(gfx_buffer);
 
-    // Fill screen with a bright color (Red = 0xE0) to prove it booted
+    // Fill screen red to confirm execution
     gfx_FillScreen(0xE0);
 
-    // Print text
-    gfx_SetTextFGColor(0xFF);
-    gfx_PrintStringXY("BOOT TEST OK - PRESS CLEAR", 40, 100);
+    // Configure text color and enable transparency so text is visible
+    gfx_SetTextFGColor(0xFF);       // White text
+    gfx_SetTextTransparent(1);      // Transparent background for text
+
+    // Print test string
+    gfx_PrintStringXY("BOOT OK! PRESS CLEAR", 40, 100);
 
     gfx_SwapDraw();
 
@@ -22,7 +24,6 @@ int main(void) {
         key = os_GetCSC();
     }
 
-    // Clean exit back to TI-OS
     gfx_End();
     return 0;
 }
