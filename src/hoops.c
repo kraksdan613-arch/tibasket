@@ -9,9 +9,9 @@ int main(void) {
     // Fill screen red to confirm execution
     gfx_FillScreen(0xE0);
 
-    // Configure text color and enable transparency so text is visible
-    gfx_SetTextFGColor(0xFF);       // White text
-    gfx_SetTextTransparent(1);      // Transparent background for text
+    // Set text colors (White text on a Dark background block or contrasting color)
+    gfx_SetTextFGColor(0xFF); // White text
+    gfx_SetTextBGColor(0xE0); // Match background so it renders cleanly
 
     // Print test string
     gfx_PrintStringXY("BOOT OK! PRESS CLEAR", 40, 100);
