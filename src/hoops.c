@@ -6,8 +6,10 @@
 #include "game.h"
 
 int main(void) {
+    // Initialize graphics and safely load default palette to prevent blue-screen crashes
     gfx_Begin();
     gfx_SetDraw(gfx_buffer);
+    gfx_SetPalette(global_palette, sizeof_global_palette, 0);
 
     int team_budget = 100;
     char team_name[20] = "Unassigned";
@@ -25,12 +27,10 @@ int main(void) {
         gfx_PrintStringXY("GRIDIRON HOOPS - FRANCHISE", 45, 15);
 
         if (!season_started) {
-            // Gridiron Title Menu Flow
             gfx_PrintStringXY("1: Start New Season", 60, 80);
             gfx_PrintStringXY("2: Select Team", 60, 110);
             gfx_PrintStringXY("CLEAR: Quit Game", 60, 170);
         } else {
-            // Franchise Hub / Standings Screen
             gfx_PrintStringXY("Team: ", 40, 50);
             gfx_PrintStringXY(team_name, 100, 50);
 
@@ -53,14 +53,14 @@ int main(void) {
         
         if (key == sk_Clear) {
             if (season_started) {
-                season_started = false; // Return to title screen
+                season_started = false;
             } else {
-                running = false; // Quit entirely
+                running = false;
             }
         } else if (!season_started) {
             if (key == sk_1) {
                 if (strcmp(team_name, "Unassigned") == 0) {
-                    strcpy(team_name, "Los Angeles"); // Default fallback
+                    strcpy(team_name, "Los Angeles");
                 }
                 season_started = true;
             } else if (key == sk_2) {
