@@ -31,8 +31,8 @@ int main(void) {
 
         gfx_SwapDraw();
 
-        // os_GetKey() blocks and waits safely for a keypress, preventing lockups
-        uint8_t key = os_GetKey();
+        // os_WaitKey() safely blocks and waits for a keypress in CEdev
+        uint8_t key = os_WaitKey();
         
         if (key == sk_Clear) {
             running = false;
