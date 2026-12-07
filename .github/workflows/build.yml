@@ -1,4 +1,4 @@
-name: Build TI-84 CE Game
+name: Beat Bill TI-84 Plus CE game
 
 on: [push]
 
@@ -9,10 +9,19 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup CE Toolchain
-        uses: GavinSmith/setup-ti84-ce-toolchain@main
+      - name: Install CE Toolchain Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget make git build-essential libgmp-dev libmpfr-dev libmpc-dev
 
-      - name: Compile Project
+      - name: Install Official CEdev SDK
+        run: |
+          git clone --recursive https://github.com/CE-Programming/toolchain.git cedev
+          echo "CEDEV=$PWD/cedev" >> $GITHUB_ENV
+          echo "$PWD/cedev/bin" >> $GITHUB_PATH
+          cd cedev && make
+
+      - name: Compile Project with Make
         run: make
 
       - name: Upload Binary Artifact
