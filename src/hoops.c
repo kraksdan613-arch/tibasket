@@ -1,13 +1,23 @@
-# ----------------------------
-# Makefile Options
-# ----------------------------
+#include <ti/getcsc.h>
+#include <graphx.h>
+#include <stdbool.h>
+#include <stdlib.h>
 
-NAME = HOOPS
-ICON = icon.png
-DESCRIPTION = "Beat Bill Game"
-COMPRESSED = YES
-CFLAGS = -Wall -Wextra -Oz
-CXXFLAGS = -Wall -Wextra -Oz
+int main(void) {
+    /* Initialize graphics mode */
+    gfx_Begin();
 
-# ----------------------------
-include $(shell cedev-config --makefile)
+    /* Draw background */
+    gfx_FillScreen(0xFF); // White background
+
+    /* Draw title text */
+    gfx_SetTextFGColor(0x00); // Black text
+    gfx_PrintStringXY("BEAT BILL HOOPS", 80, 50);
+
+    /* Wait for any key press to exit */
+    while (!os_GetCSC());
+
+    /* Close graphics mode and return */
+    gfx_End();
+    return 0;
+}
