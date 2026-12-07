@@ -6,9 +6,10 @@
 #include "game.h"
 
 int main(void) {
-    // Initialize graphics safely using the built-in default palette
+    // Initialize graphics and set the standard palette to prevent startup crashes
     gfx_Begin();
     gfx_SetDraw(gfx_buffer);
+    gfx_SetDefaultPalette();
 
     int team_budget = 100;
     char team_name[20] = "Unassigned";
