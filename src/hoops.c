@@ -1,4 +1,3 @@
-#include <ti/getsc.h>
 #include <ti/getcsc.h>
 #include <graphx.h>
 #include <stdbool.h>
