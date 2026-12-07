@@ -3,7 +3,7 @@
  * Written in C for the CEdev toolchain.
  */
 
-#inf"graphlib.h"
+#include <graphx.h>
 #include <ti/getcsc.h>
 #include <stdbool.h>
 #include <stdlib.h>
