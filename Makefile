@@ -1,6 +1,13 @@
+# ----------------------------
+# Makefile Options
+# ----------------------------
+
 NAME = HOOPS
 ICON = icon.png
-DESCRIPTION = "Retro Hoops Game"
+DESCRIPTION = "Beat Bill Game"
 COMPRESSED = YES
+CFLAGS = -Wall -Wextra -Oz
+CXXFLAGS = -Wall -Wextra -Oz
 
-include $(CEDEV)/meta/src/makefile.mk
+# ----------------------------
+include $(shell cedev-config --makefile)
