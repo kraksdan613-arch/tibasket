@@ -1,3 +1,4 @@
+#include <ti/getsc.h>
 #include <ti/getcsc.h>
 #include <graphx.h>
 #include <stdbool.h>
@@ -7,17 +8,24 @@ int main(void) {
     /* Initialize graphics mode */
     gfx_Begin();
 
-    /* Draw background */
-    gfx_FillScreen(0xFF); // White background
+    bool running = true;
+    while(running) {
+        /* Clear screen to white */
+        gfx_FillScreen(0xFF);
 
-    /* Draw title text */
-    gfx_SetTextFGColor(0x00); // Black text
-    gfx_PrintStringXY("BEAT BILL HOOPS", 80, 50);
+        /* Draw game title */
+        gfx_SetTextFGColor(0x00);
+        gfx_PrintStringXY("BEAT BILL HOOPS", 80, 20);
+        gfx_PrintStringXY("Press CLEAR to exit", 70, 200);
 
-    /* Wait for any key press to exit */
-    while (!os_GetCSC());
+        /* Check for key presses */
+        uint8_t key = os_GetCSC();
+        if (key == sk_Clear) {
+            running = false;
+        }
+    }
 
-    /* Close graphics mode and return */
+    /* Close graphics mode */
     gfx_End();
     return 0;
 }
