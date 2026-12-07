@@ -6,10 +6,10 @@
 #include "game.h"
 
 int main(void) {
-    // Initialize graphics and set the standard palette to prevent startup crashes
+    // Initialize graphics and pass the standard 256-color palette mode
     gfx_Begin();
     gfx_SetDraw(gfx_buffer);
-    gfx_SetDefaultPalette();
+    gfx_SetDefaultPalette(gfx_palette_256);
 
     int team_budget = 100;
     char team_name[20] = "Unassigned";
