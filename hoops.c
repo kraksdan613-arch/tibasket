@@ -3,8 +3,8 @@
  * Written in C for the CEdev toolchain.
  */
 
-#include <graphx.h>
 #include <ti/getcsc.h>
+#include <graphx.h>
 #include <stdbool.h>
 #include <stdlib.h>
 
