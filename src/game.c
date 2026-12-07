@@ -18,25 +18,21 @@ void run_basketball_game(int player_rating, int *season_wins, int *season_losses
     while(playing) {
         gfx_FillScreen(0x2A);
 
-        // Court lines
         gfx_SetColor(0xFF);
         for (int x = 60; x < 320; x += 50) {
             gfx_VertLine(x, 40, 160);
         }
 
-        // Hoop
         gfx_SetColor(0xE0);
         gfx_FillRectangle(260, 100, 25, 4);
         gfx_SetColor(0x00);
         gfx_FillRectangle(285, 80, 4, 45);
 
-        // Player (color scales with rating)
         gfx_SetColor(player_rating > 90 ? 0xE0 : 0x1C);
         gfx_FillRectangle(player_x, player_y, 12, 18);
         gfx_SetColor(0xFF);
         gfx_FillRectangle(player_x + 3, player_y - 4, 6, 4);
 
-        // Ball physics
         if (is_shot) {
             gfx_SetColor(0xFC);
             gfx_FillCircle((int)ball_x, (int)ball_y, 5);
@@ -65,11 +61,10 @@ void run_basketball_game(int player_rating, int *season_wins, int *season_losses
             gfx_FillCircle(ball_x, ball_y, 5);
         }
 
-        // UI
         gfx_SetTextFGColor(0xFF);
         gfx_PrintStringXY("SCORE: ", 10, 10);
         gfx_PrintInt(score, 2);
-        gfx_PrintStringXY("ARROWS: Move | 2ND: Shoot | CLEAR: End Game", 10, 225);
+        gfx_PrintStringXY("ARROWS: Move | 2ND: Shoot | CLEAR: End Match", 10, 225);
 
         gfx_SwapDraw();
 
@@ -93,7 +88,7 @@ void run_basketball_game(int player_rating, int *season_wins, int *season_losses
             player_x += 4;
         } else if ((key == sk_2nd || key == sk_Enter) && !is_shot) {
             is_shot = true;
-            ball_dx = 5.0 + ((player_rating - 80) * 0.05); // Better players shoot faster/better
+            ball_dx = 5.0 + ((player_rating - 80) * 0.05);
             ball_dy = -7.5;
         }
     }
