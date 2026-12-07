@@ -20,8 +20,8 @@ void run_roster_menu(int *budget, char *star_player, int *rating) {
         gfx_PrintStringXY("Cap Budget: $", 30, 120);
         gfx_PrintInt(*budget, 3);
 
-        gfx_PrintStringXY("Press 1: Sign Rookie ($30)", 30, 160);
-        gfx_PrintStringXY("Press 2: Draft All-Star ($50)", 30, 180);
+        gfx_PrintStringXY("Press 1: Rookie Guard ($30)", 30, 160);
+        gfx_PrintStringXY("Press 2: Superstar MVP ($50)", 30, 180);
         gfx_PrintStringXY("Press CLEAR to Return", 30, 215);
 
         gfx_SwapDraw();
