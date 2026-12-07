@@ -29,11 +29,11 @@ void run_roster_menu(int *budget, char *star_player, int *rating) {
         uint8_t key = os_GetCSC();
         if (key == sk_Clear) {
             in_roster = false;
-        } else if ((key == sk_1 || key == sk_Y1) && *budget >= 30) {
+        } else if (key == sk_1 && *budget >= 30) {
             *budget -= 30;
             strcpy(star_player, "Rookie Guard");
             *rating = 85;
-        } else if ((key == sk_2 || key == sk_Y2) && *budget >= 50) {
+        } else if (key == sk_2 && *budget >= 50) {
             *budget -= 50;
             strcpy(star_player, "Superstar MVP");
             *rating = 96;
