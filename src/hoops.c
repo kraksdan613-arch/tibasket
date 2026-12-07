@@ -1,6 +1,7 @@
 #include <ti/getcsc.h>
 #include <graphx.h>
 #include <stdbool.h>
+#include <debug.h>
 #include "roster.h"
 #include "game.h"
 
@@ -31,8 +32,11 @@ int main(void) {
 
         gfx_SwapDraw();
 
-        // os_WaitKey() safely blocks and waits for a keypress in CEdev
-        uint8_t key = os_WaitKey();
+        // Wait cleanly for a keypress using standard os_GetCSC in a loop
+        uint8_t key = 0;
+        while (!(key = os_GetCSC())) {
+            // idle loop to prevent CPU lockup
+        }
         
         if (key == sk_Clear) {
             running = false;
