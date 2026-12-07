@@ -1,7 +1,6 @@
 #include <ti/getcsc.h>
 #include <graphx.h>
 #include <stdbool.h>
-#include <sys/delay.h>
 #include "roster.h"
 #include "game.h"
 
@@ -32,10 +31,10 @@ int main(void) {
 
         gfx_SwapDraw();
 
-        // Wait for a keypress safely with a hardware delay to prevent keypad lockup
+        // Wait for a keypress safely using a built-in loop delay
         uint8_t key = 0;
         while (!(key = os_GetCSC())) {
-            delay(15); // Gives the keypad controller time to breathe
+            for(volatile int i = 0; i < 4000; i++); // Simple built-in pause
         }
         
         if (key == sk_Clear) {
