@@ -1,6 +1,7 @@
 #include <ti/getcsc.h>
 #include <graphx.h>
 #include <stdbool.h>
+#include <string.h>
 #include "roster.h"
 #include "game.h"
 
