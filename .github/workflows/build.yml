@@ -5,10 +5,17 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/ce-programming/toolchain:latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
+
+      - name: Download Pre-compiled CEdev Toolchain
+        run: |
+          wget https://github.com/CE-Programming/toolchain/releases/latest/download/CEdev-Linux.tar.gz
+          tar -xzf CEdev-Linux.tar.gz
+          sudo mv CEdev /opt/CEdev
+          echo "CEDEV=/opt/CEdev" >> $GITHUB_ENV
+          echo "/opt/CEdev/bin" >> $GITHUB_PATH
 
       - name: Compile Project with Make
         run: make
