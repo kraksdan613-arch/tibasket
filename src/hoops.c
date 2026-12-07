@@ -34,9 +34,9 @@ int main(void) {
         uint8_t key = os_GetCSC();
         if (key == sk_Clear) {
             running = false;
-        } else if (key == sk_1 || key == sk_Y1) {
+        } else if (key == sk_1) {
             run_basketball_game(player_rating, &wins, &losses, &team_budget);
-        } else if (key == sk_2 || key == sk_Y2) {
+        } else if (key == sk_2) {
             run_roster_menu(&team_budget, star_player, &player_rating);
         }
     }
